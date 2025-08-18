@@ -11,12 +11,12 @@ export default function Home() {
     },[]);
 
     const loadusers =async () =>{
-        const result = await axios.get("http://localhost:8080/users");
+        const result = await axios.get("https://user-management-spring.onrender.com/users");
        setUsers(result.data);
 
     }
      const deleteUser = async (id) => {
-    await axios.delete(`http://localhost:8080/user/${id}`);
+      await axios.delete(`https://user-management-spring.onrender.com/user/${id}`);
     loadusers();
   };
   return (

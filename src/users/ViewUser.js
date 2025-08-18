@@ -16,9 +16,10 @@ export default function ViewUser() {
   }, []);
 
   const loadUser = async () => {
-    const result = await axios.get(`http://localhost:8080/user/${id}`);
+    const result = await axios.get(`https://user-management-spring.onrender.com/user/${id}`);
     setUser(result.data);
   };
+
   return (
     <div className="container">
       <div className="row">
@@ -30,16 +31,13 @@ export default function ViewUser() {
               Details of user id : {user.id}
               <ul className="list-group list-group-flush">
                 <li className="list-group-item">
-                  <b>Name:</b>
-                  {user.name}
+                  <b>Name:</b> {user.name}
                 </li>
                 <li className="list-group-item">
-                  <b>UserName:</b>
-                  {user.username}
+                  <b>Username:</b> {user.username}
                 </li>
                 <li className="list-group-item">
-                  <b>Email:</b>
-                  {user.email}
+                  <b>Email:</b> {user.email}
                 </li>
               </ul>
             </div>
